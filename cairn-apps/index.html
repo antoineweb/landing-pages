@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cairn Apps : votre application iPhone, à prix fixe</title>
+<meta name="description" content="Une application iPhone pour votre PME, à prix fixe, par un designer qui a cinq apps sur l'App Store et vingt ans de design pour les institutions européennes. Maquette gratuite avant tout paiement.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cairn Apps : votre application iPhone, à prix fixe">
+<meta property="og:description" content="Réservation, fidélité, outil terrain. Votre app sur l'App Store, à prix fixe. Maquette gratuite.">
+<meta property="og:url" content="https://landing-pages-rose-seven.vercel.app/cairn-apps/">
+<meta name="theme-color" content="#15151A">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --ink: #15151A;
+  --paper: #F4F2EC;
+  --paper-2: #EDEAE1;
+  --line: rgba(21,21,26,.12);
+  --line-dark: rgba(244,242,236,.14);
+  --graphite: #5B5B66;
+  --accent: #1E2A78;
+  --live: #3D5BFF;
+  --gold: #B08A3E;
+  --serif: "Instrument Serif", Georgia, serif;
+  --sans: "Space Grotesk", -apple-system, sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--ink); color: var(--paper); font-family: var(--sans); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+section { padding: 96px 0; }
+.serif { font-family: var(--serif); font-weight: 400; }
+.lab { font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+
+/* ---------- nav ---------- */
+nav { position: sticky; top: 0; z-index: 20; background: rgba(21,21,26,.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line-dark); }
+nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; }
+.logo { font-family: var(--serif); font-size: 22px; text-decoration: none; letter-spacing: .02em; }
+.logo b { color: var(--gold); font-weight: 400; }
+nav .links { display: flex; gap: 24px; font-size: 13px; }
+nav .links a { text-decoration: none; color: rgba(244,242,236,.65); transition: color .15s; }
+nav .links a:hover { color: var(--paper); }
+
+/* ---------- buttons ---------- */
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 4px; font: 600 14px/1 var(--sans); letter-spacing: .04em; text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: transform .15s, background .15s, border-color .15s; }
+.btn:hover { transform: translateY(-1px); }
+.btn-gold { background: var(--gold); color: var(--ink); }
+.btn-gold:hover { background: #C79E52; }
+.btn-ghost { background: transparent; color: var(--paper); border-color: rgba(244,242,236,.25); }
+.btn-ghost:hover { border-color: rgba(244,242,236,.6); }
+
+/* ---------- hero ---------- */
+.hero { padding: 130px 0 110px; position: relative; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: -30% -20% auto auto; width: 75%; height: 130%;
+  background: radial-gradient(closest-side, rgba(61,91,255,.14), transparent 70%) 30% 20% / 55% 55% no-repeat,
+              radial-gradient(closest-side, rgba(176,138,62,.16), transparent 70%) 75% 45% / 60% 60% no-repeat;
+  pointer-events: none; }
+.hero .inner { position: relative; max-width: 800px; }
+.hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 6.4vw, 82px); line-height: 1.02; letter-spacing: -.01em; margin: 18px 0 26px; }
+.hero h1 em { font-style: italic; color: var(--gold); }
+.hero p.lede { font-size: 19px; color: rgba(244,242,236,.72); max-width: 40em; margin-bottom: 36px; }
+.hero .lede b { color: var(--paper); font-weight: 500; }
+.hero .ctas { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.hero .note { margin-top: 18px; font-size: 13px; color: rgba(244,242,236,.45); }
+.stats { display: flex; gap: 48px; flex-wrap: wrap; margin-top: 58px; position: relative; }
+.stat .n { font-family: var(--serif); font-size: 44px; line-height: 1; color: var(--paper); }
+.stat .n span { color: var(--gold); }
+.stat .l { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: rgba(244,242,236,.5); margin-top: 8px; }
+
+/* ---------- clients band ---------- */
+.clients { border-top: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark); padding: 34px 0; }
+.clients .lab { color: rgba(244,242,236,.4); margin-bottom: 18px; }
+.clients .row { display: flex; gap: 42px; flex-wrap: wrap; align-items: center; font-family: var(--serif); font-size: 21px; color: rgba(244,242,236,.62); }
+.clients .row span { white-space: nowrap; }
+.clients .row i { font-style: normal; color: var(--gold); font-family: var(--sans); font-size: 13px; margin-left: 8px; letter-spacing: .1em; text-transform: uppercase; }
+
+/* ---------- problème ---------- */
+.problem { background: var(--paper); color: var(--ink); }
+.problem .lab { color: var(--accent); }
+.problem h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 4.6vw, 52px); line-height: 1.05; margin: 14px 0 22px; max-width: 18em; }
+.problem h2 em { font-style: italic; color: var(--accent); }
+.problem .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 40px; }
+.problem .cell { background: var(--paper); padding: 26px 24px; }
+.problem .cell h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+.problem .cell p { font-size: 14px; color: var(--graphite); }
+.problem .cell .ic { font-size: 22px; margin-bottom: 14px; display: block; }
+.problem .source { margin-top: 22px; font-size: 13px; color: var(--graphite); }
+.problem .source b { color: var(--ink); font-weight: 600; }
+
+/* ---------- cases ---------- */
+.cases { background: var(--ink); }
+.cases h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 4.6vw, 52px); line-height: 1.05; margin: 14px 0 14px; }
+.cases h2 em { font-style: italic; color: var(--gold); }
+.cases .sub { color: rgba(244,242,236,.6); max-width: 42em; font-size: 16px; }
+.cases .rail { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; margin-top: 44px; }
+.case { border: 1px solid var(--line-dark); border-radius: 6px; overflow: hidden; background: rgba(244,242,236,.03); transition: border-color .2s, transform .2s; }
+.case:hover { border-color: rgba(176,138,62,.5); transform: translateY(-3px); }
+.case .top { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px 14px; border-bottom: 1px solid var(--line-dark); }
+.case .tag { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(176,138,62,.35); padding: 5px 10px; border-radius: 99px; }
+.case .metric { font-family: var(--serif); font-size: 24px; color: var(--paper); }
+.case .metric small { display: block; font-family: var(--sans); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: rgba(244,242,236,.45); margin-top: 2px; }
+.case .body { padding: 20px; }
+.case .client { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--live); margin-bottom: 10px; font-weight: 600; }
+.case h3 { font-family: var(--serif); font-weight: 400; font-size: 26px; margin-bottom: 10px; }
+.case p { font-size: 14px; color: rgba(244,242,236,.65); margin-bottom: 16px; }
+.case .meta { display: flex; gap: 8px; flex-wrap: wrap; }
+.case .meta span { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: rgba(244,242,236,.5); border: 1px solid var(--line-dark); padding: 4px 10px; border-radius: 99px; }
+.cases .pitch { margin-top: 46px; padding: 26px 30px; border-left: 3px solid var(--gold); background: rgba(176,138,62,.06); font-family: var(--serif); font-size: 24px; line-height: 1.35; max-width: 32em; }
+.cases .pitch em { font-style: italic; color: var(--gold); }
+
+/* ---------- offre ---------- */
+.offer { background: var(--paper); color: var(--ink); }
+.offer .lab { color: var(--accent); }
+.offer h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 4.6vw, 52px); line-height: 1.05; margin: 14px 0 12px; }
+.offer h2 em { font-style: italic; color: var(--accent); }
+.offer .sub { color: var(--graphite); max-width: 40em; }
+.offer .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; margin-top: 44px; align-items: stretch; }
+.tier { border: 1px solid var(--line); border-radius: 6px; padding: 30px 26px; background: #FBFAF6; display: flex; flex-direction: column; position: relative; }
+.tier.star { border-color: var(--accent); box-shadow: 0 20px 50px rgba(30,42,120,.12); }
+.tier .badge { position: absolute; top: -13px; left: 26px; background: var(--accent); color: var(--paper); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; padding: 5px 12px; border-radius: 99px; font-weight: 600; }
+.tier h3 { font-size: 20px; font-weight: 600; }
+.tier .for { font-size: 13px; color: var(--graphite); margin: 6px 0 18px; min-height: 2.6em; }
+.tier .price { font-family: var(--serif); font-size: 46px; line-height: 1; margin-bottom: 4px; }
+.tier .price small { font-family: var(--sans); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--graphite); display: block; margin-top: 8px; }
+.tier ul { list-style: none; margin: 22px 0 26px; flex: 1; }
+.tier li { font-size: 14px; padding: 8px 0 8px 26px; border-bottom: 1px solid var(--line); position: relative; }
+.tier li:last-child { border-bottom: none; }
+.tier li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+.tier .btn { justify-content: center; }
+.tier .btn.dark { background: var(--ink); color: var(--paper); }
+.tier .btn.dark:hover { background: #2A2A33; }
+
+/* ---------- process ---------- */
+.process { background: var(--ink); }
+.process h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 4.6vw, 52px); line-height: 1.05; margin: 14px 0 40px; }
+.process h2 em { font-style: italic; color: var(--gold); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 30px; }
+.step .sn { font-family: var(--serif); font-size: 15px; color: var(--gold); border-bottom: 1px solid rgba(176,138,62,.4); display: inline-block; padding-bottom: 8px; margin-bottom: 16px; letter-spacing: .08em; }
+.step h3 { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+.step p { font-size: 14px; color: rgba(244,242,236,.6); }
+
+/* ---------- faq ---------- */
+.faq { background: var(--paper-2); color: var(--ink); }
+.faq .lab { color: var(--accent); }
+.faq h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 4vw, 44px); margin: 14px 0 30px; }
+.faq details { border: 1px solid var(--line); border-radius: 6px; background: #FBFAF6; margin-bottom: 10px; overflow: hidden; }
+.faq summary { padding: 18px 22px; font-weight: 600; font-size: 15px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.faq summary::after { content: "+"; font-family: var(--serif); font-size: 24px; color: var(--accent); }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { padding: 0 22px 18px; font-size: 14px; color: var(--graphite); max-width: 46em; }
+
+/* ---------- cta final ---------- */
+.final { background: var(--ink); text-align: center; padding: 120px 0; position: relative; overflow: hidden; }
+.final::before { content: ""; position: absolute; inset: 0; background: radial-gradient(closest-side, rgba(61,91,255,.12), transparent 70%) 50% 30% / 50% 50% no-repeat; pointer-events: none; }
+.final .inner { position: relative; }
+.final h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 5vw, 60px); line-height: 1.05; margin: 14px 0 20px; }
+.final h2 em { font-style: italic; color: var(--gold); }
+.final p { color: rgba(244,242,236,.65); max-width: 34em; margin: 0 auto 34px; font-size: 17px; }
+.final .mail { display: flex; gap: 10px; max-width: 460px; margin: 0 auto; }
+.final input { flex: 1; padding: 15px 18px; border-radius: 4px; border: 1px solid rgba(244,242,236,.25); background: rgba(244,242,236,.05); color: var(--paper); font: 400 15px var(--sans); min-width: 0; }
+.final input:focus { outline: none; border-color: var(--gold); }
+.final .ok { display: none; margin-top: 16px; color: var(--gold); font-size: 15px; }
+.final .ok.show { display: block; }
+
+/* ---------- footer ---------- */
+footer { border-top: 1px solid var(--line-dark); padding: 34px 0; }
+footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: 13px; color: rgba(244,242,236,.45); }
+footer a { color: rgba(244,242,236,.65); text-decoration: none; }
+footer a:hover { color: var(--paper); }
+
+
+/* ---------- founder band ---------- */
+.founder { background: var(--gold); color: var(--ink); padding: 12px 0; font-size: 14px; font-weight: 500; text-align: center; }
+.founder b { font-weight: 700; }
+.founder a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- demo phones ---------- */
+.demos { background: var(--paper-2); color: var(--ink); }
+.demos .lab { color: var(--accent); }
+.demos h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 4.6vw, 52px); line-height: 1.05; margin: 14px 0 12px; }
+.demos h2 em { font-style: italic; color: var(--accent); }
+.demos .sub { color: var(--graphite); max-width: 42em; }
+.demo-rail { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 34px; margin-top: 50px; }
+.demo { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.demo .who { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-top: 24px; }
+.demo h3 { font-family: var(--serif); font-weight: 400; font-size: 27px; margin: 6px 0 8px; }
+.demo p { font-size: 14px; color: var(--graphite); max-width: 22em; }
+.demo .flag { margin-top: 12px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--graphite); border: 1px dashed rgba(21,21,26,.3); padding: 4px 10px; border-radius: 99px; }
+.phone { width: 252px; height: 516px; border-radius: 40px; background: #0E0E12; padding: 9px; box-shadow: 0 30px 60px rgba(21,21,26,.22); position: relative; flex: none; }
+.phone::before { content: ""; position: absolute; top: 17px; left: 50%; transform: translateX(-50%); width: 74px; height: 20px; background: #0E0E12; border-radius: 99px; z-index: 2; }
+.screen { width: 100%; height: 100%; border-radius: 32px; overflow: hidden; background: #fff; text-align: left; display: flex; flex-direction: column; font-size: 12px; line-height: 1.35; color: #1B1B22; }
+.s-head { padding: 44px 16px 14px; color: #fff; }
+.s-head small { display: block; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+.s-head b { display: block; font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1.1; margin-top: 3px; }
+.s-body { padding: 12px 12px 0; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.s-label { font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: #8A8A96; margin-top: 4px; }
+.prow { display: flex; align-items: center; gap: 10px; border: 1px solid #ECEAE4; border-radius: 12px; padding: 9px 10px; background: #fff; }
+.prow .t { font-weight: 600; font-size: 11px; width: 38px; flex: none; }
+.prow .d { flex: 1; min-width: 0; }
+.prow .d b { display: block; font-size: 12px; font-weight: 600; }
+.prow .d span { font-size: 10.5px; color: #8A8A96; }
+.pill { font-size: 10px; font-weight: 600; padding: 5px 9px; border-radius: 99px; color: #fff; flex: none; }
+.pill.off { background: #EFEDE7 !important; color: #8A8A96; }
+.card { border-radius: 14px; padding: 12px; color: #fff; }
+.card small { font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; opacity: .8; }
+.card b { display: block; font-size: 14px; font-weight: 600; margin: 3px 0 2px; }
+.card span { font-size: 10.5px; opacity: .85; }
+.dots { display: flex; gap: 5px; margin-top: 9px; }
+.dots i { width: 13px; height: 13px; border-radius: 50%; background: rgba(255,255,255,.28); }
+.dots i.on { background: #fff; }
+.chk { display: flex; align-items: center; gap: 9px; font-size: 11.5px; padding: 7px 2px; border-bottom: 1px solid #ECEAE4; }
+.chk i { width: 15px; height: 15px; border-radius: 5px; border: 1.5px solid #C9C7C0; flex: none; display: grid; place-items: center; font-style: normal; font-size: 10px; color: #fff; }
+.chk.done i { background: #1F7A4D; border-color: #1F7A4D; }
+.chk.done span { color: #8A8A96; text-decoration: line-through; }
+.s-tab { margin-top: auto; display: flex; justify-content: space-around; padding: 10px 0 16px; border-top: 1px solid #ECEAE4; font-size: 9.5px; color: #8A8A96; }
+.s-tab b { font-weight: 600; }
+.s-btn { text-align: center; color: #fff; font-weight: 600; font-size: 12px; padding: 11px; border-radius: 12px; }
+
+/* ---------- shipped apps ---------- */
+.shipped { background: var(--ink); }
+.shipped h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 4.6vw, 52px); line-height: 1.05; margin: 14px 0 14px; }
+.shipped h2 em { font-style: italic; color: var(--gold); }
+.shipped .sub { color: rgba(244,242,236,.6); max-width: 42em; font-size: 16px; }
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px; margin-top: 44px; }
+.shots figure { margin: 0; }
+.shots img { width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--line-dark); }
+.shots figcaption { font-size: 12px; color: rgba(244,242,236,.55); margin-top: 10px; }
+.shots figcaption b { color: var(--paper); font-weight: 600; display: block; font-size: 13px; }
+
+/* ---------- value stack ---------- */
+.stack { margin-top: 40px; border: 1px solid var(--line); border-radius: 6px; background: #FBFAF6; padding: 8px 26px; max-width: 760px; }
+.stack div { display: flex; justify-content: space-between; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.stack div:last-child { border-bottom: none; }
+.stack span:last-child { color: var(--accent); font-weight: 600; white-space: nowrap; }
+.tier .was { font-size: 14px; color: var(--graphite); text-decoration: line-through; margin-bottom: 2px; }
+.tier .then { font-size: 13px; color: var(--graphite); margin-top: 10px; }
+.addons { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 22px; }
+.addons div { background: var(--paper); padding: 20px 22px; }
+.addons b { display: block; font-size: 15px; }
+.addons span { display: block; font-size: 13px; color: var(--graphite); margin: 4px 0 8px; }
+.addons i { font-style: normal; font-family: var(--serif); font-size: 22px; color: var(--accent); }
+.h3s { font-family: var(--serif); font-weight: 400; font-size: 30px; margin: 64px 0 6px; }
+.guar { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; margin-top: 22px; }
+.guar div { border-left: 3px solid var(--accent); padding: 4px 0 4px 18px; }
+.guar b { display: block; font-size: 15px; margin-bottom: 4px; }
+.guar span { font-size: 14px; color: var(--graphite); }
+.final .mail { flex-wrap: wrap; max-width: 520px; }
+.final .mail input { flex: 1 1 200px; }
+
+@media (max-width: 720px) {
+  nav .links { display: none; }
+  .stats { gap: 28px; }
+  .hero { padding: 90px 0 70px; }
+  section { padding: 64px 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="founder"><div class="wrap"><b>Tarif fondateur :</b> 40 % de réduction pour les 5 premières PME, en échange d'un témoignage honnête. <a href="#offre">Voir les prix</a></div></div>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#">Cairn<b>.</b> Apps</a>
+    <div class="links">
+      <a href="#demos">Exemples</a>
+      <a href="#apps">Apps publiées</a>
+      <a href="#offre">Tarifs</a>
+      <a href="#process">Méthode</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="btn btn-gold" href="#contact" style="padding: 10px 16px; font-size: 13px;">Maquette gratuite</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="inner">
+      <span class="lab">Applications iPhone pour PME · Suisse · Belgique · Luxembourg</span>
+      <h1>Votre entreprise, <em>dans la poche de vos clients.</em></h1>
+      <p class="lede">Réservation, fidélité, outil pour vos équipes : une application iPhone à votre nom, <b>à prix fixe, livrée en quelques semaines</b>. Conçue et développée par la même personne, celle qui a déjà cinq apps sur l'App Store.</p>
+      <div class="ctas">
+        <a class="btn btn-gold" href="#contact">Recevoir ma maquette gratuite</a>
+        <a class="btn btn-ghost" href="#demos">Voir trois exemples</a>
+      </div>
+      <p class="note">Trois écrans à vos couleurs, sous 48h · Sans engagement · Rien à payer avant d'avoir vu</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">5</div><div class="l">apps sur l'App Store</div></div>
+      <div class="stat"><div class="n">20<span>+</span></div><div class="l">années de design</div></div>
+      <div class="stat"><div class="n">1</div><div class="l">seul interlocuteur</div></div>
+      <div class="stat"><div class="n">0<span>€</span></div><div class="l">la maquette initiale</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- CLIENTS -->
+<div class="clients">
+  <div class="wrap">
+    <span class="lab">Design livré pour</span>
+    <div class="row">
+      <span>Commission européenne<i>DG COMM</i></span>
+      <span>Conseil de l'UE</span>
+      <span>Infrabel</span>
+      <span>Fluxys</span>
+      <span>Fujitsu</span>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLÈME -->
+<section class="problem" id="probleme">
+  <div class="wrap">
+    <span class="lab">Le constat</span>
+    <h2>Vos clients vous aiment bien.<br><em>Puis ils vous oublient.</em></h2>
+    <div class="grid">
+      <div class="cell"><span class="ic">📞</span><h3>Le téléphone comme agenda</h3><p>Chaque réservation passe par un appel, un message ou un carnet. Le soir et le week-end, quand vos clients ont le temps de réserver, personne ne répond.</p></div>
+      <div class="cell"><span class="ic">🕳️</span><h3>Les rendez-vous oubliés</h3><p>Un créneau vide ne se rattrape pas. Sans rappel automatique, c'est votre équipe qui relance à la main, ou qui attend.</p></div>
+      <div class="cell"><span class="ic">💸</span><h3>La plateforme qui prend sa part</h3><p>Les services de réservation en ligne gardent une commission et, surtout, vos clients. Le jour où vous partez, le fichier reste chez eux.</p></div>
+      <div class="cell"><span class="ic">🗂️</span><h3>Le terrain sur papier</h3><p>Fiches d'intervention, photos envoyées par messagerie, signatures scannées. L'information existe, mais elle est partout sauf au bon endroit.</p></div>
+    </div>
+    <p class="source">Une application ne règle pas tout. Elle règle <b>un</b> de ces problèmes, celui qui vous coûte le plus. C'est par lui qu'on commence.</p>
+  </div>
+</section>
+
+<!-- DEMOS -->
+<section class="demos" id="demos">
+  <div class="wrap">
+    <span class="lab">Trois exemples</span>
+    <h2>À quoi ressemblerait <em>la vôtre.</em></h2>
+    <p class="sub">Trois concepts pour trois métiers. Ce sont des démonstrations, avec des entreprises fictives : la vôtre portera votre nom, vos couleurs et votre façon de travailler.</p>
+    <div class="demo-rail">
+
+      <div class="demo">
+        <div class="phone"><div class="screen">
+          <div class="s-head" style="background:#2F4A3A;"><small>Studio Lumen</small><b>Bonjour Claire</b></div>
+          <div class="s-body">
+            <div class="card" style="background:#B8793E;"><small>Votre carte</small><b>10 séances</b><span>6 utilisées, 4 restantes</span><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
+            <span class="s-label">Aujourd'hui</span>
+            <div class="prow"><span class="t">12:15</span><div class="d"><b>Yoga doux</b><span>Anna · 4 places</span></div><span class="pill" style="background:#2F4A3A;">Réserver</span></div>
+            <div class="prow"><span class="t">18:30</span><div class="d"><b>Boxe, débutants</b><span>Marc · 2 places</span></div><span class="pill" style="background:#2F4A3A;">Réserver</span></div>
+            <div class="prow"><span class="t">19:45</span><div class="d"><b>Power yoga</b><span>Anna · complet</span></div><span class="pill off">Liste</span></div>
+          </div>
+          <div class="s-tab"><b style="color:#2F4A3A;">Planning</b><span>Mes cours</span><span>Carte</span></div>
+        </div></div>
+        <span class="who">Studios, salles, clubs</span>
+        <h3>Réserver un cours</h3>
+        <p>Le planning, la réservation en deux gestes, la carte de séances qui se décompte toute seule. Un rappel part la veille.</p>
+        <span class="flag">Démo, studio fictif</span>
+      </div>
+
+      <div class="demo">
+        <div class="phone"><div class="screen">
+          <div class="s-head" style="background:#1E2A78;"><small>Cabinet Rive</small><b>Votre suivi</b></div>
+          <div class="s-body">
+            <div class="card" style="background:#3D5BFF;"><small>Prochain rendez-vous</small><b>Jeudi 14, 09:30</b><span>Contrôle annuel · Dr Meyer</span></div>
+            <div class="prow"><div class="d"><b>Rappel envoyé</b><span>La veille à 18h, puis 2h avant</span></div><span class="pill" style="background:#1F7A4D;">Actif</span></div>
+            <span class="s-label">En un geste</span>
+            <div class="prow"><div class="d"><b>Déplacer le rendez-vous</b><span>3 créneaux libres cette semaine</span></div></div>
+            <div class="prow"><div class="d"><b>Mes documents</b><span>Devis, factures, consignes</span></div></div>
+            <div class="s-btn" style="background:#1E2A78;">Prendre rendez-vous</div>
+          </div>
+          <div class="s-tab"><b style="color:#1E2A78;">Suivi</b><span>Rendez-vous</span><span>Contact</span></div>
+        </div></div>
+        <span class="who">Cabinets, instituts, salons</span>
+        <h3>Ne plus rater un rendez-vous</h3>
+        <p>Le client prend, déplace ou annule lui-même. Les rappels partent seuls. Le créneau libéré est proposé au suivant.</p>
+        <span class="flag">Démo, cabinet fictif</span>
+      </div>
+
+      <div class="demo">
+        <div class="phone"><div class="screen">
+          <div class="s-head" style="background:#15151A;"><small>Atelier Nord · équipe</small><b>Tournée du jour</b></div>
+          <div class="s-body">
+            <div class="prow"><span class="t">08:00</span><div class="d"><b>Dupont, chaudière</b><span>Rue des Alpes 12</span></div><span class="pill" style="background:#1F7A4D;">Fait</span></div>
+            <div class="prow" style="border-color:#B08A3E;"><span class="t">10:30</span><div class="d"><b>Keller, entretien</b><span>Quai du Rhône 4</span></div><span class="pill" style="background:#B08A3E;">En cours</span></div>
+            <span class="s-label">Fiche d'intervention</span>
+            <div>
+              <div class="chk done"><i>✓</i><span>Photos avant intervention</span></div>
+              <div class="chk done"><i>✓</i><span>Contrôle pression</span></div>
+              <div class="chk"><i></i><span>Remplacement du filtre</span></div>
+              <div class="chk"><i></i><span>Signature du client</span></div>
+            </div>
+            <div class="s-btn" style="background:#15151A;">Terminer et envoyer le rapport</div>
+          </div>
+          <div class="s-tab"><b style="color:#15151A;">Tournée</b><span>Rapports</span><span>Stock</span></div>
+        </div></div>
+        <span class="who">Artisans, techniciens, PME de terrain</span>
+        <h3>Le terrain sans papier</h3>
+        <p>La tournée, la fiche, les photos et la signature dans une seule app. Le rapport part au bureau et au client à la fin de l'intervention.</p>
+        <span class="flag">Démo, entreprise fictive</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- APPS PUBLIÉES -->
+<section class="shipped" id="apps">
+  <div class="wrap">
+    <span class="lab">Déjà publiées</span>
+    <h2>Pas des promesses.<br><em>Des apps que vous pouvez télécharger.</em></h2>
+    <p class="sub">Cinq applications conçues, développées et publiées sur l'App Store par la même personne. Le chemin est connu : design, développement Swift, revue Apple, publication. C'est celui que suivra la vôtre.</p>
+    <div class="shots">
+      <figure><img src="../hwh-workout/img/screens/01_workout.jpg" width="640" height="1390" loading="lazy" alt="HWH Workout, exercice en cours"><figcaption><b>HWH Workout</b>Séances guidées de 6 à 30 minutes</figcaption></figure>
+      <figure><img src="../hwh-workout/img/screens/03_dashboard.jpg" width="640" height="1390" loading="lazy" alt="HWH Workout, tableau de bord"><figcaption><b>HWH Workout</b>Suivi et régularité</figcaption></figure>
+      <figure><img src="../apps/img/goodwave_feed_flowers.jpg" width="640" height="1391" loading="lazy" alt="Goodwave, flux vidéo"><figcaption><b>Goodwave</b>Flux vidéo filtré</figcaption></figure>
+      <figure><img src="../apps/img/goodwave_profile.jpg" width="640" height="1391" loading="lazy" alt="Goodwave, profil et objectifs"><figcaption><b>Goodwave</b>Objectifs et badges</figcaption></figure>
+      <figure><img src="../ethos/img/screens/01_dashboard.jpg" width="640" height="1387" loading="lazy" alt="ETHOS, habitudes du jour"><figcaption><b>ETHOS</b>Suivi d'habitudes, en revue Apple</figcaption></figure>
+    </div>
+    <div class="cases"><div class="pitch" style="margin-top:46px;">Aussi sur l'App Store : Odypod, AirPace (iPhone et Apple Watch) et Every inbox. <a href="../apps/" style="color: var(--gold);"><em>Voir toutes les apps</em></a></div></div>
+  </div>
+</section>
+
+<!-- OFFRE -->
+<section class="offer" id="offre">
+  <div class="wrap">
+    <span class="lab">L'offre</span>
+    <h2>Un prix fixe, <em>connu avant le premier appel.</em></h2>
+    <p class="sub">En agence, la plupart des projets d'applications se situent entre 10 000 et 50 000 $ (source : Clutch, 2026). Ici, pas de locaux, pas de commerciaux, pas de chef de projet : vous parlez à celui qui dessine et qui développe.</p>
+
+    <div class="tiers">
+      <div class="tier">
+        <h3>Essentielle</h3>
+        <p class="for">Une fonction, bien faite : réservation, fidélité ou fiche terrain.</p>
+        <div class="was">3 900 €</div>
+        <div class="price">2 400 €<small>tarif fondateur · livrée en 3 semaines</small></div>
+        <p class="then">puis 190 €/mois : hébergement, mises à jour iOS, corrections</p>
+        <ul>
+          <li>Une fonction principale, à votre image</li>
+          <li>Design sur mesure, vos couleurs, votre logo</li>
+          <li>Publication sur l'App Store incluse</li>
+          <li>Fiche App Store rédigée, icône et captures</li>
+          <li>30 jours d'ajustements après la mise en ligne</li>
+        </ul>
+        <a class="btn dark" href="#contact">Commencer par la maquette</a>
+      </div>
+      <div class="tier star">
+        <span class="badge">Recommandé</span>
+        <h3>Complète</h3>
+        <p class="for">L'app que vos clients ouvrent chaque semaine.</p>
+        <div class="was">6 900 €</div>
+        <div class="price">4 200 €<small>tarif fondateur · livrée en 5 semaines</small></div>
+        <p class="then">puis 290 €/mois : tout ce qui précède, plus une évolution par mois</p>
+        <ul>
+          <li>Jusqu'à trois fonctions (par exemple réservation, fidélité, messages)</li>
+          <li>Notifications : rappels, nouveautés, offres</li>
+          <li>Tableau de bord pour votre équipe</li>
+          <li>Offert : affiches et QR codes pour faire installer l'app</li>
+          <li>Offert : une heure de formation pour l'équipe</li>
+          <li>Offert : 60 jours d'ajustements</li>
+        </ul>
+        <a class="btn dark" href="#contact">Commencer par la maquette</a>
+      </div>
+      <div class="tier">
+        <h3>Partenaire</h3>
+        <p class="for">iPhone et Android, plus six mois d'évolutions.</p>
+        <div class="was">9 900 €</div>
+        <div class="price">5 900 €<small>tarif fondateur · livrée en 8 semaines</small></div>
+        <p class="then">six mois de suivi inclus, puis 390 €/mois</p>
+        <ul>
+          <li>Tout le niveau Complète</li>
+          <li>Version Android sur Google Play</li>
+          <li>Connexion à votre agenda ou à votre caisse</li>
+          <li>Un point mensuel : chiffres d'usage et prochaines évolutions</li>
+          <li>Priorité sur les demandes</li>
+        </ul>
+        <a class="btn dark" href="#contact">Commencer par la maquette</a>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:22px; font-size:14px;">Le tarif fondateur vaut pour les cinq premiers projets, en échange d'un témoignage publié après la livraison, positif ou non. Deux projets démarrent par mois, pas plus.</p>
+
+    <h3 class="h3s">À ajouter si vous en avez besoin</h3>
+    <div class="addons">
+      <div><b>Version Android</b><span>La même app sur Google Play.</span><i>+ 2 500 €</i></div>
+      <div><b>Langue supplémentaire</b><span>Allemand, néerlandais, anglais, italien.</span><i>+ 300 €</i></div>
+      <div><b>Campagnes de notifications</b><span>Je rédige et programme vos messages du mois.</span><i>150 €/mois</i></div>
+      <div><b>Connexion à vos outils</b><span>Agenda, caisse, facturation.</span><i>dès 600 €</i></div>
+      <div><b>Site et app ensemble</b><span>Votre site refait par Cairn, au même moment.</span><i>30 % sur le site</i></div>
+    </div>
+
+    <h3 class="h3s">Ce qui vous protège</h3>
+    <div class="guar">
+      <div><b>Vous voyez avant de payer</b><span>La maquette est gratuite. Si elle ne vous convainc pas, vous ne devez rien et vous la gardez.</span></div>
+      <div><b>Revue Apple incluse</b><span>Si Apple demande des corrections, je corrige et je soumets à nouveau, sans supplément, jusqu'à la publication.</span></div>
+      <div><b>Tout est à vous</b><span>L'app est publiée sur votre compte développeur. Le code, les données et les clients vous appartiennent.</span></div>
+      <div><b>Pas de contrat qui enferme</b><span>L'abonnement mensuel s'arrête quand vous voulez. L'app reste en ligne et reste la vôtre.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="wrap">
+    <span class="lab">La méthode</span>
+    <h2>De l'idée à l'App Store, <em>en quatre étapes.</em></h2>
+    <div class="steps">
+      <div class="step"><div class="sn">01</div><h3>Le problème</h3><p>Vous me dites en deux lignes ce qui vous coûte le plus : les appels, les oublis, la paperasse. On choisit une seule fonction pour commencer.</p></div>
+      <div class="step"><div class="sn">02</div><h3>La maquette gratuite</h3><p>Sous 48h, trois écrans de votre app, à vos couleurs, sur un lien privé. Vous regardez, vous décidez.</p></div>
+      <div class="step"><div class="sn">03</div><h3>La version test</h3><p>Vous installez l'app sur votre iPhone avant tout le monde et vous l'essayez avec deux ou trois clients. On ajuste.</p></div>
+      <div class="step"><div class="sn">04</div><h3>La publication</h3><p>Je prépare la fiche, je passe la revue Apple, l'app arrive sur l'App Store à votre nom. Vous recevez les affiches pour la faire installer.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <span class="lab">Questions directes</span>
+    <h2>Ce qu'on me demande <em>avant de dire oui.</em></h2>
+    <details>
+      <summary>Pourquoi c'est moins cher qu'une agence ?</summary>
+      <p>Une agence fait travailler un commercial, un chef de projet, un designer et plusieurs développeurs. Ici, une seule personne conçoit et développe, avec des outils qui ont beaucoup accéléré le développement. Vous payez le travail, pas la structure.</p>
+    </details>
+    <details>
+      <summary>Ai-je vraiment besoin d'une app, ou un site suffit ?</summary>
+      <p>Si vos clients viennent une fois, un bon site suffit, et je vous le dirai. Une app se justifie quand ils reviennent : cours, soins, rendez-vous réguliers, commandes répétées, ou quand votre équipe travaille sur le terrain.</p>
+    </details>
+    <details>
+      <summary>À qui appartient l'application ?</summary>
+      <p>À vous. Apple demande que l'app d'une entreprise soit publiée sur le compte de cette entreprise. Je vous aide à ouvrir ce compte (99 $ par an, payés à Apple) et l'app y est publiée à votre nom.</p>
+    </details>
+    <details>
+      <summary>Que couvre l'abonnement mensuel ?</summary>
+      <p>L'hébergement, les mises à jour imposées chaque année par les nouvelles versions d'iOS, les corrections et les petites évolutions. Sans entretien, une app finit par ne plus s'ouvrir sur les iPhone récents.</p>
+    </details>
+    <details>
+      <summary>Et Android ?</summary>
+      <p>On commence par l'iPhone, on vérifie que vos clients s'en servent, puis on ajoute Android. La version Android est une option, ou elle est incluse dans la formule Partenaire.</p>
+    </details>
+    <details>
+      <summary>Et si Apple refuse l'app ?</summary>
+      <p>Cela arrive, y compris à moi. Apple demande alors des corrections précises. Elles sont comprises dans le prix : je corrige et je soumets à nouveau jusqu'à la publication.</p>
+    </details>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="final" id="contact">
+  <div class="wrap">
+    <div class="inner">
+      <span class="lab">Sans engagement</span>
+      <h2>Voyez votre app<br><em>avant de décider.</em></h2>
+      <p>Laissez le nom de votre entreprise, votre email et, si vous voulez, le problème à régler. Vous recevez sous 48h trois écrans de votre future application, à vos couleurs.</p>
+      <form class="mail" onsubmit="sendLead(event)">
+        <input type="text" id="company-input" placeholder="Votre entreprise ou votre site" required>
+        <input type="email" id="email-input" placeholder="votre@email.com" required>
+        <input type="text" id="need-input" placeholder="Le problème à régler (facultatif)" style="flex-basis:100%;">
+        <button type="submit" class="btn btn-gold" style="flex: 1 1 100%; justify-content:center;">Demander ma maquette gratuite</button>
+      </form>
+      <div class="ok" id="lead-ok">Votre messagerie s'ouvre avec la demande prête à envoyer. Si rien ne s'ouvre, écrivez à antoineweb@gmail.com.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Cairn Apps · Antoine Schuppisser, product designer et développeur · <a href="../cairn-business/">Sites web</a> · <a href="../apps/">Toutes les apps</a></span>
+    <span><a href="mailto:antoineweb@gmail.com">antoineweb@gmail.com</a> · © 2026</span>
+  </div>
+</footer>
+
+<script>
+function sendLead(e){
+  e.preventDefault();
+  var c = document.getElementById('company-input').value;
+  var m = document.getElementById('email-input').value;
+  var n = document.getElementById('need-input').value;
+  var body = 'Entreprise : ' + c + '\nEmail : ' + m + '\nProblème à régler : ' + (n || 'à préciser');
+  window.location.href = 'mailto:antoineweb@gmail.com?subject=' + encodeURIComponent('Maquette gratuite : ' + c) + '&body=' + encodeURIComponent(body);
+  document.getElementById('lead-ok').classList.add('show');
+}
+</script>
+
+</body>
+</html>
